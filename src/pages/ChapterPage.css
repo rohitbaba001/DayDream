@@ -1,0 +1,179 @@
+.chapter-layout {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Compact Navbar - Same width as sidebar */
+.chapter-navbar {
+  width: 250px;
+  height: 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.chapter-navbar-logo img {
+  height: 40px;
+  width: auto;
+}
+
+/* Chapter Title Bar - Same level as navbar, on the right side */
+.chapter-title-bar {
+  position: fixed;
+  top: 0;
+  left: 250px;
+  right: 0;
+  height: 70px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+  z-index: 99;
+}
+
+.chapter-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+  text-align: center;
+}
+
+/* Content Wrapper */
+.chapter-content-wrapper {
+  display: flex;
+  margin-top: 70px;
+  height: calc(100vh - 70px);
+}
+
+/* Sidebar positioning */
+.chapter-content-wrapper .sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 250px;
+  height: calc(100vh - 70px);
+  z-index: 50;
+}
+
+/* Main Chapter Content */
+.chapter-main-content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 20px 40px;
+  overflow-y: auto;
+  background: #f5f5f5;
+  min-height: calc(100vh - 70px);
+}
+
+.chapter-content-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.chapter-video-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chapter-video-container {
+  width: 100%;
+}
+
+.chapter-video {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: #000;
+}
+
+.chapter-transcript {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-height: 120px;
+}
+
+.transcript-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.transcript-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+  text-align: left;
+}
+
+.transcript-placeholder {
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
+
+.chapter-image-container {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.chapter-image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .chapter-navbar {
+    width: 100%;
+  }
+
+  .chapter-title-bar {
+    left: 0;
+    padding: 0 20px;
+  }
+
+  .chapter-title {
+    font-size: 18px;
+  }
+
+  .chapter-content-wrapper .sidebar {
+    display: none;
+  }
+
+  .chapter-main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .chapter-content-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
