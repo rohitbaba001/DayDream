@@ -135,11 +135,25 @@
   text-align: center;
 }
 
+.chapter-image-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-image-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .chapter-image-container {
   width: 100%;
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  position: relative;
 }
 
 .chapter-image {
@@ -147,6 +161,49 @@
   height: auto;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.image-pagination {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 16px;
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.pagination-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #2c3e50;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.pagination-btn:hover {
+  background: #1a252f;
+  transform: scale(1.1);
+}
+
+.pagination-info {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  min-width: 45px;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -176,4 +233,295 @@
     grid-template-columns: 1fr;
     gap: 20px;
   }
+}
+
+/* Assignment Instructions */
+.assignment-instructions {
+  margin-top: 20px;
+  padding: 0;
+  background: transparent;
+}
+
+.assignment-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 10px 0;
+}
+
+.assignment-instruction {
+  font-size: 16px;
+  color: #ff0000;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Blackboard Words Overlay */
+.blackboard-words-overlay {
+  position: absolute;
+  top: 55%;
+  left: 15%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 10;
+  max-width: 70%;
+  padding-right: 20px;
+}
+
+.word-item {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: left;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+/* Math Clock Overlay */
+.math-clock-overlay {
+  position: absolute;
+  top: 15%;
+  right: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+}
+
+.clock-image {
+  width: 300px;
+  height: auto;
+}
+
+/* Math Text Overlay */
+.math-text-overlay {
+  position: absolute;
+  top: 60%;
+  left: 10%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  z-index: 15;
+  max-width: 80%;
+  text-align: left;
+}
+
+.math-question-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.math-answer-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.math-highlight-instruction {
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  margin: 10px 0 0 0;
+  line-height: 1.4;
+}
+
+.highlight-text {
+  color: #FFD700;
+  text-shadow: 2px 2px 6px rgba(255, 215, 0, 0.6);
+  font-weight: 800;
+}
+
+.math-symbols-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 32px;
+  font-weight: 800;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  text-align: center;
+}
+
+.math-symbols-list p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.math-rule-title {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
+}
+
+.highlight-red-text {
+  color: #FF6B6B;
+  text-shadow: 2px 2px 6px rgba(255, 107, 107, 0.5);
+  font-weight: 800;
+}
+
+.math-rule-description {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.math-example-title {
+  font-size: 24px;
+  font-weight: 800;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Marker Felt', cursive;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
+}
+
+/* Quiz Container */
+.quiz-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.quiz-instruction {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f44336;
+  margin: 0 0 20px 0;
+  text-align: center;
+  padding: 12px;
+  background: #ffebee;
+  border-radius: 8px;
+  border-left: 4px solid #f44336;
+}
+
+.quiz-question {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.quiz-option {
+  background: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 15px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.quiz-option:hover {
+  background: #e3f2fd;
+  border-color: #2196F3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2);
+}
+
+/* Quiz Explanation */
+.quiz-explanation {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  text-align: center;
+}
+
+.correct-answer {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4CAF50;
+  margin: 0 0 15px 0;
+}
+
+.wrong-answer {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f44336;
+  margin: 0 0 15px 0;
+}
+
+.explanation-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.retry-button {
+  background: #2196F3;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+  background: #1976D2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}
+
+/* Rule Card */
+.rule-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  border-left: 4px solid #f44336;
+  max-width: 750px;
+}
+
+.rule-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f44336;
+  margin: 0 0 10px 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.rule-card-description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
 }

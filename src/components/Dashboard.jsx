@@ -1,13 +1,18 @@
-import { useState } from 'react';
+import { useSidebar } from '../context/SidebarContext';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 import { Outlet } from 'react-router-dom';
 import './Dashboard.css';
 
 function Dashboard() {
-  const [selectedSubject, setSelectedSubject] = useState(null);
-  const [selectedOption, setSelectedOption] = useState(null);
-  const [selectedUnit, setSelectedUnit] = useState(null);
+  const {
+    selectedSubject,
+    setSelectedSubject,
+    selectedOption,
+    setSelectedOption,
+    selectedUnit,
+    setSelectedUnit,
+  } = useSidebar();
 
   return (
     <div className="dashboard-layout">

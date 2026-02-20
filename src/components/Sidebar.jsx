@@ -1,11 +1,17 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FaBook, FaCalculator, FaFlask, FaHome, FaClock, FaClipboardList, FaFileAlt, FaClipboardCheck } from 'react-icons/fa';
+import { useSidebar } from '../context/SidebarContext';
 import './Sidebar.css';
 
 function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelectedOption, selectedUnit, setSelectedUnit }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { chapterSection, setChapterSection } = useSidebar();
   const isSubjectsPage = location.pathname === '/subjects';
+  const isChapterPage = location.pathname.startsWith('/chapter/');
+  
+  // Extract chapter name from URL if on chapter page
+  const chapterName = isChapterPage ? decodeURIComponent(location.pathname.split('/chapter/')[1]) : null;
 
   const menuItems = [
     { path: '/dashboard', label: 'Dashboard', icon: <FaHome /> },
@@ -27,7 +33,16 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
   ];
 
   const subjectOptions = ['Content', 'Books', 'Notes'];
-  const units = ['Unit One', 'Unit Two', 'Unit Three', 'Unit Four'];
+  
+  // Different unit names for Math vs other subjects
+  const getUnitsForSubject = (subject) => {
+    if (subject === 'Math') {
+      return ['Part 1', 'Part 2'];
+    }
+    return ['Unit One', 'Unit Two', 'Unit Three', 'Unit Four'];
+  };
+  
+  const units = getUnitsForSubject(selectedSubject);
   
   const unitOneLessons = [
     'What a Bird Thought',
@@ -40,9 +55,73 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
     'Peer Profile'
   ];
 
-  // If Content is selected and a unit is selected, show lessons
-  if (isSubjectsPage && selectedSubject && selectedOption === 'Content' && selectedUnit) {
-    const lessons = selectedUnit === 'Unit One' ? unitOneLessons : [];
+  const mathPartOneLessons = [
+    'Roman Numerals',
+    'Number Work',
+    'Addition And Substraction',
+    'Multiplication And Division',
+    'Fractions',
+    'Angles',
+    'Circles'
+  ];
+
+  // If on chapter page, show chapter-specific menu
+  if (isChapterPage && chapterName) {
+    return (
+      <aside className="sidebar">
+        <nav className="sidebar-nav">
+          <button 
+            className="sidebar-back-btn"
+            onClick={() => {
+              setChapterSection('content');
+              navigate('/subjects');
+            }}
+          >
+            Back
+          </button>
+          <div className="sidebar-subject-options">
+            <div 
+              className={`sidebar-subject-item ${chapterSection === 'content' ? 'active' : ''}`}
+              onClick={() => setChapterSection('content')}
+            >
+              {chapterName}
+            </div>
+            <div 
+              className={`sidebar-subject-item ${chapterSection === 'assignment' ? 'active' : ''}`}
+              onClick={() => setChapterSection('assignment')}
+            >
+              Chapter Assignment
+            </div>
+            <div 
+              className={`sidebar-subject-item ${chapterSection === 'test' ? 'active' : ''}`}
+              onClick={() => setChapterSection('test')}
+            >
+              Chapter Test
+            </div>
+          </div>
+        </nav>
+      </aside>
+    );
+  }
+
+  // If Content is selected and a unit is selected, show lessons (works on both subjects and chapter pages)
+  if ((isSubjectsPage || isChapterPage) && selectedSubject && selectedOption === 'Content' && selectedUnit) {
+    let lessons = [];
+    
+    // Get lessons based on subject and unit/part
+    if (selectedSubject === 'Math') {
+      if (selectedUnit === 'Part 1') {
+        lessons = mathPartOneLessons;
+      } else if (selectedUnit === 'Part 2') {
+        lessons = []; // Add Part 2 lessons here when available
+      }
+    } else {
+      // For other subjects (English, etc.)
+      if (selectedUnit === 'Unit One') {
+        lessons = unitOneLessons;
+      }
+      // Add other units as needed
+    }
     
     return (
       <aside className="sidebar">
@@ -51,6 +130,9 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
             className="sidebar-back-btn"
             onClick={() => {
               setSelectedUnit(null);
+              if (isChapterPage) {
+                navigate('/subjects');
+              }
             }}
           >
             Back
@@ -64,7 +146,7 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
                   navigate(`/chapter/${encodeURIComponent(lesson)}`);
                 }}
               >
-                {index + 1}. {lesson}
+                {index + 1}) {lesson}
               </div>
             ))}
           </div>
@@ -73,8 +155,8 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
     );
   }
 
-  // If Content is selected, show units
-  if (isSubjectsPage && selectedSubject && selectedOption === 'Content') {
+  // If Content is selected, show units (works on both subjects and chapter pages)
+  if ((isSubjectsPage || isChapterPage) && selectedSubject && selectedOption === 'Content') {
     return (
       <aside className="sidebar">
         <nav className="sidebar-nav">
@@ -83,6 +165,9 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
             onClick={() => {
               setSelectedOption(null);
               setSelectedUnit(null);
+              if (isChapterPage) {
+                navigate('/subjects');
+              }
             }}
           >
             Back
@@ -103,8 +188,8 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
     );
   }
 
-  // If a specific subject is selected, show subject options
-  if (isSubjectsPage && selectedSubject) {
+  // If a specific subject is selected, show subject options (works on both subjects and chapter pages)
+  if ((isSubjectsPage || isChapterPage) && selectedSubject) {
     return (
       <aside className="sidebar">
         <nav className="sidebar-nav">
@@ -114,6 +199,9 @@ function Sidebar({ selectedSubject, setSelectedSubject, selectedOption, setSelec
               setSelectedSubject(null);
               setSelectedOption(null);
               setSelectedUnit(null);
+              if (isChapterPage) {
+                navigate('/subjects');
+              }
             }}
           >
             Back To Menu
